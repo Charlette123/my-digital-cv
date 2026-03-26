@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- SAVE THIS FILE AS: index.html -->
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Alex Morgan – Head of Talent Acquisition</title>
+<style>
+:root {
+  --coral:#FF6B6B; --yellow:#FFD93D; --teal:#4ECDC4;
+  --navy:#3D6B8E; --purple:#C77DFF; --green:#6BCB77;
+  --orange:#FF9A3C; --pink:#FF6FD8; --light:#FFF8F0;
+  --mid:#F0E6D3; --text:#2d2d2d;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Segoe UI',sans-serif;background:var(--light);color:var(--text);overflow-x:hidden;}
+
+/* CURSOR TRAIL */
+.cursor-dot{position:fixed;width:12px;height:12px;border-radius:50%;pointer-events:none;z-index:9999;transition:transform .1s;mix-blend-mode:multiply;}
+
+/* NAVBAR */
+nav{position:fixed;top:0;width:100%;z-index:500;background:rgba(61,107,142,.95);backdrop-filter:blur(10px);display:flex;justify-content:center;gap:1.5rem;padding:.8rem 2rem;flex-wrap:wrap;}
+nav a{color:#fff;text-decoration:none;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;padding:.3rem .7rem;border-radius:999px;transition:.3s;position:relative;overflow:hidden;}
+nav a::before{content:'';position:absolute;inset:0;background:var(--yellow);border-radius:999px;transform:scaleX(0);transform-origin:left;transition:.3s;}
+nav a:hover::before{transform:scaleX(1);}
+nav a:hover{color:var(--navy);}
+nav a span{position:relative;z-index:1;}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6rem 2rem 4rem;position:relative;overflow:hidden;background:linear-gradient(135deg,#1a1a2e 0%,#3D6B8E 50%,#2d1b69 100%);}
+.hero-bg-circle{position:absolute;border-radius:50%;opacity:.15;animation:floatCircle 6s ease-in-out infinite;}
+@keyframes floatCircle{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-20px) scale(1.05)}}
+
+/* TYPEWRITER */
+.typewriter{font-size:1.2rem;color:var(--yellow);font-weight:700;letter-spacing:.1em;min-height:2rem;margin:.5rem 0 1rem;}
+.cursor-blink{animation:blink .7s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+.avatar{width:140px;height:140px;border-radius:50%;background:linear-gradient(135deg,var(--coral),var(--yellow),var(--teal));display:flex;align-items:center;justify-content:center;font-size:3.5rem;margin-bottom:1.5rem;position:relative;z-index:1;animation:avatarSpin 8s linear infinite;}
+@keyframes avatarSpin{0%{box-shadow:0 0 0 6px rgba(255,217,61,.4),0 0 30px rgba(255,107,107,.3)}25%{box-shadow:0 0 0 10px rgba(78,205,196,.4),0 0 40px rgba(78,205,196,.3)}50%{box-shadow:0 0 0 6px rgba(199,125,255,.4),0 0 30px rgba(199,125,255,.3)}75%{box-shadow:0 0 0 10px rgba(255,154,60,.4),0 0 40px rgba(255,107,107,.3)}100%{box-shadow:0 0 0 6px rgba(255,217,61,.4),0 0 30px rgba(255,107,107,.3)}}
+
+h1{font-size:3.2rem;color:#fff;font-weight:900;position:relative;z-index:1;}
+.hero-tagline{color:rgba(255,255,255,.8);max-width:520px;line-height:1.7;z-index:1;position:relative;font-size:1rem;margin-top:.5rem;}
+
+.hero-badges{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center;margin-top:1.5rem;z-index:1;position:relative;}
+.badge{padding:.4rem 1rem;border-radius:999px;font-size:.8rem;font-weight:700;cursor:default;transition:.3s;animation:badgePop .5s ease backwards;}
+@keyframes badgePop{from{transform:scale(0) rotate(-10deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+.badge:hover{transform:scale(1.15) rotate(-3deg);}
+
+.scroll-cue{position:absolute;bottom:2rem;color:rgba(255,255,255,.5);font-size:.85rem;animation:bounce 1.5s infinite;z-index:1;}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+/* FLY-IN ANIMATIONS */
+.fly-left{opacity:0;transform:translateX(-120px);transition:opacity .7s ease,transform .7s ease;}
+.fly-right{opacity:0;transform:translateX(120px);transition:opacity .7s ease,transform .7s ease;}
+.fly-up{opacity:0;transform:translateY(80px);transition:opacity .7s ease,transform .7s ease;}
+.fly-down{opacity:0;transform:translateY(-80px);transition:opacity .8s ease,transform .8s ease;}
+.fly-spin{opacity:0;transform:rotate(-15deg) scale(.8);transition:opacity .6s ease,transform .6s ease;}
+.visible{opacity:1!important;transform:none!important;}
+
+/* SECTIONS */
+section{padding:5rem 2rem;max-width:960px;margin:0 auto;}
+.section-label{font-size:.75rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--coral);margin-bottom:.5rem;}
+h2{font-size:2rem;font-weight:800;color:var(--navy);margin-bottom:2.5rem;}
+h2 span{color:var(--coral);}
+
+/* RAINBOW RULE */
+.rainbow-hr{height:4px;border:none;background:linear-gradient(90deg,var(--coral),var(--yellow),var(--green),var(--teal),var(--purple),var(--pink),var(--coral));border-radius:2px;margin:0 0 2rem;animation:rainbowShift 3s linear infinite;background-size:200%;}
+@keyframes rainbowShift{0%{background-position:0%}100%{background-position:200%}}
+
+/* STATS */
+#stats{background:linear-gradient(135deg,var(--navy),#2d1b69);padding:4rem 2rem;}
+.stats-grid{max-width:960px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;text-align:center;}
+.stat-card{background:rgba(255,255,255,.08);border-radius:1.5rem;padding:1.5rem;border:1px solid rgba(255,255,255,.15);transition:.3s;cursor:default;}
+.stat-card:hover{background:rgba(255,255,255,.18);transform:translateY(-8px) rotate(-2deg);border-color:var(--yellow);}
+.stat-num{font-size:2.8rem;font-weight:900;background:linear-gradient(135deg,var(--yellow),var(--coral));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.stat-label{color:rgba(255,255,255,.7);font-size:.85rem;margin-top:.3rem;}
+.stat-icon{font-size:1.8rem;margin-bottom:.5rem;}
+
+/* TIMELINE */
+.timeline-wrap{background:var(--mid);padding:5rem 2rem;}
+.timeline{position:relative;padding-left:2rem;max-width:800px;margin:0 auto;}
+.timeline::before{content:'';position:absolute;left:.6rem;top:0;bottom:0;width:4px;background:linear-gradient(to bottom,var(--coral),var(--yellow),var(--teal),var(--purple));border-radius:2px;animation:lineGrow 2s ease forwards;}
+@keyframes lineGrow{from{height:0}to{height:100%}}
+.tl-item{position:relative;margin-bottom:2rem;background:#fff;border-radius:1.2rem;padding:1.5rem 1.5rem 1.5rem 2rem;box-shadow:0 4px 20px rgba(0,0,0,.07);transition:.3s;cursor:default;border-left:5px solid var(--coral);}
+.tl-item:nth-child(2){border-left-color:var(--teal);}
+.tl-item:nth-child(3){border-left-color:var(--purple);}
+.tl-item:nth-child(4){border-left-color:var(--orange);}
+.tl-item:hover{transform:translateX(10px) scale(1.02);box-shadow:0 12px 40px rgba(0,0,0,.15);}
+.tl-dot{position:absolute;left:-2.4rem;top:1.8rem;width:18px;height:18px;border-radius:50%;border:3px solid #fff;background:var(--coral);box-shadow:0 0 0 4px rgba(255,107,107,.3);transition:.3s;}
+.tl-item:hover .tl-dot{transform:scale(1.4);}
+.tl-item:nth-child(2) .tl-dot{background:var(--teal);box-shadow:0 0 0 4px rgba(78,205,196,.3);}
+.tl-item:nth-child(3) .tl-dot{background:var(--purple);box-shadow:0 0 0 4px rgba(199,125,255,.3);}
+.tl-item:nth-child(4) .tl-dot{background:var(--orange);box-shadow:0 0 0 4px rgba(255,154,60,.3);}
+.tl-date{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--coral);margin-bottom:.2rem;}
+.tl-role{font-size:1.1rem;font-weight:800;color:var(--navy);}
+.tl-company{font-size:.9rem;color:#888;margin-bottom:.6rem;}
+.tl-desc{font-size:.88rem;line-height:1.6;color:#555;}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.2rem;}
+.skill-card{background:#fff;border-radius:1rem;padding:1.3rem;box-shadow:0 4px 20px rgba(0,0,0,.06);transition:.3s;cursor:default;position:relative;overflow:hidden;}
+.skill-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent,rgba(255,217,61,.1));opacity:0;transition:.3s;}
+.skill-card:hover{transform:translateY(-6px) rotate(1deg);box-shadow:0 16px 40px rgba(0,0,0,.15);}
+.skill-card:hover::after{opacity:1;}
+.skill-name{font-weight:700;color:var(--navy);margin-bottom:.8rem;display:flex;justify-content:space-between;align-items:center;}
+.skill-pct{font-size:.8rem;font-weight:800;padding:.2rem .5rem;border-radius:999px;color:#fff;}
+.skill-bar{height:12px;background:var(--mid);border-radius:999px;overflow:hidden;}
+.skill-fill{height:100%;border-radius:999px;width:0;transition:width 1.4s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden;}
+.skill-fill::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);animation:shimmer 2s infinite;}
+@keyframes shimmer{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.fill-coral{background:linear-gradient(90deg,var(--coral),var(--yellow));}
+.fill-teal{background:linear-gradient(90deg,var(--teal),var(--purple));}
+.fill-purple{background:linear-gradient(90deg,var(--purple),var(--pink));}
+.fill-green{background:linear-gradient(90deg,var(--green),var(--teal));}
+
+/* PROJECTS */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.5rem;}
+.project-card{background:#fff;border-radius:1.2rem;padding:1.5rem;box-shadow:0 4px 20px rgba(0,0,0,.07);cursor:pointer;transition:.4s;position:relative;overflow:hidden;}
+.project-card::before{content:'';position:absolute;inset:0;opacity:0;transition:.4s;border-radius:1.2rem;}
+.project-card:nth-child(1)::before{background:linear-gradient(135deg,rgba(255,107,107,.08),rgba(255,217,61,.08));}
+.project-card:nth-child(2)::before{background:linear-gradient(135deg,rgba(78,205,196,.08),rgba(199,125,255,.08));}
+.project-card:nth-child(3)::before{background:linear-gradient(135deg,rgba(199,125,255,.08),rgba(255,111,216,.08));}
+.project-card:nth-child(4)::before{background:linear-gradient(135deg,rgba(107,203,119,.08),rgba(78,205,196,.08));}
+.project-card:hover{transform:translateY(-8px) rotate(-1deg);box-shadow:0 20px 50px rgba(0,0,0,.18);}
+.project-card:hover::before{opacity:1;}
+.project-card:hover .project-emoji{transform:scale(1.4) rotate(15deg);}
+.project-top{height:5px;border-radius:999px;margin:-1.5rem -1.5rem 1.2rem;margin-top:-1.5rem;}
+.project-emoji{font-size:2.2rem;margin-bottom:.8rem;display:inline-block;transition:.4s;}
+.project-card h3{font-size:1rem;font-weight:800;color:var(--navy);margin-bottom:.5rem;}
+.project-card p{font-size:.85rem;color:#666;line-height:1.6;}
+.project-tag{display:inline-block;margin-top:.8rem;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.25rem .7rem;border-radius:999px;}
+
+/* TESTIMONIALS */
+.testimonials-wrap{background:linear-gradient(135deg,var(--purple),var(--pink));padding:5rem 2rem;}
+.testimonials-grid{max-width:960px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.5rem;}
+.testi-card{background:rgba(255,255,255,.15);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.3);border-radius:1.2rem;padding:1.5rem;color:#fff;transition:.3s;}
+.testi-card:hover{transform:translateY(-6px);background:rgba(255,255,255,.25);}
+.testi-quote{font-size:1.5rem;margin-bottom:.5rem;}
+.testi-text{font-size:.9rem;line-height:1.6;opacity:.9;font-style:italic;margin-bottom:1rem;}
+.testi-author{font-weight:700;font-size:.85rem;}
+.testi-role{opacity:.7;font-size:.8rem;}
+
+/* HOBBIES */
+.hobbies-wrap{background:var(--navy);padding:5rem 2rem;}
+.hobbies-grid{max-width:960px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:1rem;}
+.hobby-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:1rem;padding:1.5rem 1rem;text-align:center;color:#fff;font-size:.9rem;font-weight:700;transition:.35s;cursor:default;}
+.hobby-card:hover{transform:scale(1.12) rotate(-4deg);border-color:var(--yellow);background:rgba(255,217,61,.15);}
+.hobby-emoji{font-size:2.2rem;margin-bottom:.5rem;display:block;transition:.35s;}
+.hobby-card:hover .hobby-emoji{animation:wiggle .4s ease;}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-15deg)}75%{transform:rotate(15deg)}}
+
+/* PROGRESS RINGS */
+.rings-section{padding:5rem 2rem;background:var(--mid);}
+.rings-grid{max-width:960px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2rem;text-align:center;}
+.ring-wrap{display:flex;flex-direction:column;align-items:center;cursor:default;transition:.3s;}
+.ring-wrap:hover{transform:scale(1.1);}
+svg.ring{transform:rotate(-90deg);}
+circle.ring-bg{fill:none;stroke:var(--mid);stroke-width:8;}
+circle.ring-fill{fill:none;stroke-width:8;stroke-linecap:round;stroke-dasharray:283;stroke-dashoffset:283;transition:stroke-dashoffset 1.5s cubic-bezier(.4,0,.2,1);}
+.ring-label{margin-top:.8rem;font-weight:700;font-size:.9rem;color:var(--navy);}
+.ring-pct{font-size:1.2rem;font-weight:900;color:var(--navy);}
+
+/* CONTACT */
+.contact-section{padding:5rem 2rem;}
+.contact-wrap{background:linear-gradient(135deg,var(--coral),var(--orange),var(--yellow));border-radius:2rem;padding:3.5rem;text-align:center;color:#fff;position:relative;overflow:hidden;}
+.contact-wrap::before{content:'🤹';position:absolute;font-size:8rem;opacity:.08;top:-1rem;right:-1rem;}
+.contact-wrap::after{content:'🎪';position:absolute;font-size:8rem;opacity:.08;bottom:-1rem;left:-1rem;}
+.contact-wrap h2{color:#fff;margin-bottom:.5rem;font-size:2.2rem;}
+.contact-sub{opacity:.9;margin-bottom:2rem;font-size:1rem;}
+.contact-links{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.contact-btn{background:#fff;color:var(--coral);font-weight:800;padding:.8rem 1.8rem;border-radius:999px;text-decoration:none;font-size:.9rem;transition:.3s;border:3px solid transparent;}
+.contact-btn:hover{transform:scale(1.1) rotate(-2deg);box-shadow:0 8px 25px rgba(0,0,0,.2);}
+.contact-btn.outline{background:transparent;color:#fff;border-color:#fff;}
+.contact-btn.outline:hover{background:#fff;color:var(--coral);}
+
+/* TOOLTIP */
+[data-tip]{position:relative;}
+[data-tip]:hover::after{content:attr(data-tip);position:absolute;bottom:110%;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;font-size:.75rem;padding:.4rem .8rem;border-radius:.5rem;white-space:nowrap;z-index:100;pointer-events:none;animation:fadeIn .2s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateX(-50%) translateY(4px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+
+/* CONFETTI CANVAS */
+#confetti-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9998;display:none;}
+
+/* MARQUEE */
+.marquee-wrap{background:var(--yellow);padding:.6rem 0;overflow:hidden;white-space:nowrap;}
+.marquee-inner{display:inline-block;animation:marquee 18s linear infinite;}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.marquee-item{display:inline-block;margin:0 2rem;font-weight:700;font-size:.85rem;color:var(--navy);}
+
+footer{text-align:center;padding:2rem;color:#aaa;font-size:.8rem;background:var(--navy);}
+
+@media(max-width:600px){h1{font-size:2rem;}.stats-grid{grid-template-columns:repeat(2,1fr);}}
+</style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<!-- CURSOR DOTS -->
+<div id="cursor-container"></div>
+
+<nav>
+  <a href="#hero"><span>🏠 Home</span></a>
+  <a href="#stats"><span>📊 Stats</span></a>
+  <a href="#timeline-section"><span>⏳ Career</span></a>
+  <a href="#skills"><span>🎯 Skills</span></a>
+  <a href="#rings"><span>💡 Expertise</span></a>
+  <a href="#projects"><span>🚀 Projects</span></a>
+  <a href="#testimonials"><span>💬 Quotes</span></a>
+  <a href="#hobbies"><span>❤️ Hobbies</span></a>
+  <a href="#contact"><span>✉️ Contact</span></a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-circle" style="width:400px;height:400px;background:radial-gradient(circle,rgba(255,107,107,.3),transparent);top:-100px;left:-100px;animation-delay:0s;"></div>
+  <div class="hero-bg-circle" style="width:300px;height:300px;background:radial-gradient(circle,rgba(78,205,196,.3),transparent);bottom:-50px;right:-50px;animation-delay:2s;"></div>
+  <div class="hero-bg-circle" style="width:200px;height:200px;background:radial-gradient(circle,rgba(199,125,255,.3),transparent);top:40%;right:10%;animation-delay:4s;"></div>
+
+  <div class="avatar fly-down">👤</div>
+  <div class="typewriter"><span id="typed-text"></span><span class="cursor-blink">|</span></div>
+  <h1 class="fly-up" style="transition-delay:.2s">Alex Morgan</h1>
+  <p class="hero-tagline fly-up" style="transition-delay:.4s">Connecting brilliant people with the companies that need them most. Building hiring strategies that actually work.</p>
+  <div class="hero-badges">
+    <span class="badge fly-left" style="background:var(--coral);color:#fff;transition-delay:.5s" data-tip="Based in London">📍 London, UK</span>
+    <span class="badge fly-up" style="background:var(--yellow);color:var(--navy);transition-delay:.6s" data-tip="And counting!">💼 10+ Years Experience</span>
+    <span class="badge fly-right" style="background:var(--teal);color:#fff;transition-delay:.7s" data-tip="Happy hires!">🎯 1,200+ Hires</span>
+    <span class="badge fly-left" style="background:var(--purple);color:#fff;transition-delay:.8s" data-tip="Let's talk!">🌟 Open to Opportunities</span>
+    <span class="badge fly-right" style="background:var(--orange);color:#fff;transition-delay:.9s" data-tip="DBS checked!">✅ DBS Checked</span>
+  </div>
+  <p class="scroll-cue">↓ scroll for the full show ↓</p>
+</section>
+
+<!-- MARQUEE TICKER -->
+<div class="marquee-wrap">
+  <div class="marquee-inner">
+    <span class="marquee-item">🎯 TALENT ACQUISITION</span><span class="marquee-item">🏢 EMPLOYER BRANDING</span><span class="marquee-item">🔍 EXECUTIVE SEARCH</span><span class="marquee-item">🌍 DEI CHAMPION</span><span class="marquee-item">📋 HIRING STRATEGY</span><span class="marquee-item">💻 PEOPLE TECH</span><span class="marquee-item">🤝 TEAM BUILDER</span><span class="marquee-item">🎯 TALENT ACQUISITION</span><span class="marquee-item">🏢 EMPLOYER BRANDING</span><span class="marquee-item">🔍 EXECUTIVE SEARCH</span><span class="marquee-item">🌍 DEI CHAMPION</span><span class="marquee-item">📋 HIRING STRATEGY</span><span class="marquee-item">💻 PEOPLE TECH</span><span class="marquee-item">🤝 TEAM BUILDER</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div id="stats">
+  <div class="stats-grid">
+    <div class="stat-card fly-left"><div class="stat-icon">🎯</div><div class="stat-num" data-target="1200">0</div><div class="stat-label">Hires Completed</div></div>
+    <div class="stat-card fly-up" style="transition-delay:.1s"><div class="stat-icon">📅</div><div class="stat-num" data-target="10">0</div><div class="stat-label">Years Experience</div></div>
+    <div class="stat-card fly-up" style="transition-delay:.2s"><div class="stat-icon">🏢</div><div class="stat-num" data-target="6">0</div><div class="stat-label">Companies Scaled</div></div>
+    <div class="stat-card fly-right" style="transition-delay:.3s"><div class="stat-icon">✅</div><div class="stat-num" data-target="94">0</div><div class="stat-label">% Offer Acceptance</div></div>
+  </div>
+</div>
+
+<!-- TIMELINE -->
+<div class="timeline-wrap" id="timeline-section">
+<section style="max-width:960px;margin:0 auto;padding:5rem 0;">
+  <p class="section-label fly-left">Career</p>
+  <hr class="rainbow-hr"/>
+  <h2 class="fly-left" style="transition-delay:.1s">Where I've <span>performed</span></h2>
+  <div class="timeline">
+    <div class="tl-item fly-left" style="transition-delay:.1s">
+      <div class="tl-dot"></div>
+      <div class="tl-date">2021 – Present</div>
+      <div class="tl-role">Head of Talent Acquisition</div>
+      <div class="tl-company">NovaTech Solutions · London</div>
+      <div class="tl-desc">Built the TA function from scratch, scaling the company from 80 to 350 people in 2 years. Reduced time-to-hire by 40% and launched a graduate hiring programme that became a flagship initiative.</div>
+    </div>
+    <div class="tl-item fly-right" style="transition-delay:.2s">
+      <div class="tl-dot"></div>
+      <div class="tl-date">2018 – 2021</div>
+      <div class="tl-role">Senior Talent Partner</div>
+      <div class="tl-company">Meridian Group · Manchester</div>
+      <div class="tl-desc">Led hiring across Product, Engineering and Commercial for a Series B fintech. Introduced a diverse sourcing framework and partnered with the exec team on workforce planning.</div>
+    </div>
+    <div class="tl-item fly-left" style="transition-delay:.3s">
+      <div class="tl-dot"></div>
+      <div class="tl-date">2015 – 2018</div>
+      <div class="tl-role">Talent Acquisition Specialist</div>
+      <div class="tl-company">Brightpath Consulting · London</div>
+      <div class="tl-desc">Agency-side recruitment across tech and digital. Consistently top biller with a reputation for building long-term client relationships and delivering on hard-to-fill roles.</div>
+    </div>
+    <div class="tl-item fly-right" style="transition-delay:.4s">
+      <div class="tl-dot"></div>
+      <div class="tl-date">2013 – 2015</div>
+      <div class="tl-role">Recruitment Resourcer</div>
+      <div class="tl-company">Apex Talent · Birmingham</div>
+      <div class="tl-desc">Started my career in a fast-paced generalist agency. Mastered Boolean search, candidate engagement and stakeholder management from day one.</div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- SKILL BARS -->
+<section id="skills">
+  <p class="section-label fly-left">What I Bring</p>
+  <hr class="rainbow-hr"/>
+  <h2 class="fly-right" style="transition-delay:.1s">Skills & <span>Superpowers</span></h2>
+  <div class="skills-grid">
+    <div class="skill-card fly-left" style="transition-delay:.1s"><div class="skill-name">Talent Strategy <span class="skill-pct" style="background:var(--coral)">95%</span></div><div class="skill-bar"><div class="skill-fill fill-coral" data-width="95"></div></div></div>
+    <div class="skill-card fly-right" style="transition-delay:.15s"><div class="skill-name">Executive Search <span class="skill-pct" style="background:var(--teal)">88%</span></div><div class="skill-bar"><div class="skill-fill fill-teal" data-width="88"></div></div></div>
+    <div class="skill-card fly-left" style="transition-delay:.2s"><div class="skill-name">Employer Branding <span class="skill-pct" style="background:var(--purple)">85%</span></div><div class="skill-bar"><div class="skill-fill fill-purple" data-width="85"></div></div></div>
+    <div class="skill-card fly-right" style="transition-delay:.25s"><div class="skill-name">DEI in Hiring <span class="skill-pct" style="background:var(--green)">92%</span></div><div class="skill-bar"><div class="skill-fill fill-green" data-width="92"></div></div></div>
+    <div class="skill-card fly-left" style="transition-delay:.3s"><div class="skill-name">ATS & People Tech <span class="skill-pct" style="background:var(--coral)">80%</span></div><div class="skill-bar"><div class="skill-fill fill-coral" data-width="80"></div></div></div>
+    <div class="skill-card fly-right" style="transition-delay:.35s"><div class="skill-name">Stakeholder Mgmt <span class="skill-pct" style="background:var(--teal)">96%</span></div><div class="skill-bar"><div class="skill-fill fill-teal" data-width="96"></div></div></div>
+    <div class="skill-card fly-left" style="transition-delay:.4s"><div class="skill-name">Data & Metrics <span class="skill-pct" style="background:var(--purple)">83%</span></div><div class="skill-bar"><div class="skill-fill fill-purple" data-width="83"></div></div></div>
+    <div class="skill-card fly-right" style="transition-delay:.45s"><div class="skill-name">Interview Design <span class="skill-pct" style="background:var(--green)">90%</span></div><div class="skill-bar"><div class="skill-fill fill-green" data-width="90"></div></div></div>
+  </div>
+</section>
+
+<!-- PROGRESS RINGS -->
+<div class="rings-section" id="rings">
+<section style="max-width:960px;margin:0 auto;padding:5rem 0;">
+  <p class="section-label fly-spin">Core Competencies</p>
+  <hr class="rainbow-hr"/>
+  <h2 class="fly-spin" style="transition-delay:.1s">Spinning all the <span>plates</span></h2>
+  <div class="rings-grid">
+    <div class="ring-wrap fly-up" style="transition-delay:.1s" data-tip="People first, always">
+      <svg class="ring" width="100" height="100" viewBox="0 0 100 100">
+        <circle class="ring-bg" cx="50" cy="50" r="45"/>
+        <circle class="ring-fill" cx="50" cy="50" r="45" stroke="var(--coral)" data-pct="95"/>
+      </svg>
+      <div class="ring-pct">95%</div><div class="ring-label">Leadership</div>
+    </div>
+    <div class="ring-wrap fly-up" style="transition-delay:.2s" data-tip="Always hunting">
+      <svg class="ring" width="100" height="100" viewBox="0 0 100 100">
+        <circle class="ring-bg" cx="50" cy="50" r="45"/>
+        <circle class="ring-fill" cx="50" cy="50" r="45" stroke="var(--teal)" data-pct="88"/>
+      </svg>
+      <div class="ring-pct">88%</div><div class="ring-label">Sourcing</div>
+    </div>
+    <div class="ring-wrap fly-up" style="transition-delay:.3s" data-tip="Data nerd at heart">
+      <svg class="ring" width="100" height="100" viewBox="0 0 100 100">
+        <circle class="ring-bg" cx="50" cy="50" r="45"/>
+        <circle class="ring-fill" cx="50" cy="50" r="45" stroke="var(--purple)" data-pct="82"/>
+      </svg>
+      <div class="ring-pct">82%</div><div class="ring-label">Analytics</div>
+    </div>
+    <div class="ring-wrap fly-up" style="transition-delay:.4s" data-tip="Story is everything">
+      <svg class="ring" width="100" height="100" viewBox="0 0 100 100">
+        <circle class="ring-bg" cx="50" cy="50" r="45"/>
+        <circle class="ring-fill" cx="50" cy="50" r="45" stroke="var(--yellow)" data-pct="91"/>
+      </svg>
+      <div class="ring-pct">91%</div><div class="ring-label">Branding</div>
+    </div>
+    <div class="ring-wrap fly-up" style="transition-delay:.5s" data-tip="Juggling for real">
+      <svg class="ring" width="100" height="100" viewBox="0 0 100 100">
+        <circle class="ring-bg" cx="50" cy="50" r="45"/>
+        <circle class="ring-fill" cx="50" cy="50" r="45" stroke="var(--green)" data-pct="97"/>
+      </svg>
+      <div class="ring-pct">97%</div><div class="ring-label">Planning</div>
+    </div>
+    <div class="ring-wrap fly-up" style="transition-delay:.6s" data-tip="Everyone loves me">
+      <svg class="ring" width="100" height="100" viewBox="0 0 100 100">
+        <circle class="ring-bg" cx="50" cy="50" r="45"/>
+        <circle class="ring-fill" cx="50" cy="50" r="45" stroke="var(--pink)" data-pct="99"/>
+      </svg>
+      <div class="ring-pct">99%</div><div class="ring-label">Likability</div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label fly-right">Impact</p>
+  <hr class="rainbow-hr"/>
+  <h2 class="fly-left" style="transition-delay:.1s">Initiatives I'm <span>proud of</span></h2>
+  <div class="projects-grid">
+    <div class="project-card fly-spin" style="transition-delay:.1s">
+      <div class="project-top" style="background:linear-gradient(90deg,var(--coral),var(--yellow))"></div>
+      <div class="project-emoji">🚀</div>
+      <h3>Scale-Up Hiring Playbook</h3>
+      <p>Designed a full hiring framework taking NovaTech from reactive recruiting to a proactive, structured function with scorecards, interview kits and onboarding loops.</p>
+      <span class="project-tag" style="background:rgba(255,107,107,.15);color:var(--coral)">Talent Strategy</span>
+    </div>
+    <div class="project-card fly-spin" style="transition-delay:.2s">
+      <div class="project-top" style="background:linear-gradient(90deg,var(--teal),var(--purple))"></div>
+      <div class="project-emoji">🌍</div>
+      <h3>Diverse Sourcing Initiative</h3>
+      <p>Built partnerships with 8 community organisations and redesigned job ads — 35% increase in diverse applicants within 6 months.</p>
+      <span class="project-tag" style="background:rgba(78,205,196,.15);color:var(--teal)">DEI</span>
+    </div>
+    <div class="project-card fly-spin" style="transition-delay:.3s">
+      <div class="project-top" style="background:linear-gradient(90deg,var(--purple),var(--pink))"></div>
+      <div class="project-emoji">🎓</div>
+      <h3>Graduate Talent Programme</h3>
+      <p>Launched a 12-person annual cohort from scratch, partnering with 4 universities. 80% converted to permanent roles within 18 months.</p>
+      <span class="project-tag" style="background:rgba(199,125,255,.15);color:var(--purple)">Early Careers</span>
+    </div>
+    <div class="project-card fly-spin" style="transition-delay:.4s">
+      <div class="project-top" style="background:linear-gradient(90deg,var(--green),var(--teal))"></div>
+      <div class="project-emoji">📊</div>
+      <h3>Hiring Analytics Dashboard</h3>
+      <p>Led the build of a real-time hiring metrics dashboard — giving leadership first-ever visibility on pipeline health, time-to-hire and offer trends.</p>
+      <span class="project-tag" style="background:rgba(107,203,119,.15);color:var(--green)">People Tech</span>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<div class="testimonials-wrap" id="testimonials">
+<section style="max-width:960px;margin:0 auto;padding:5rem 0;">
+  <p class="section-label fly-down" style="color:rgba(255,255,255,.7)">Kind Words</p>
+  <hr class="rainbow-hr"/>
+  <h2 class="fly-down" style="color:#fff;transition-delay:.1s">What people <span style="color:var(--yellow)">say</span></h2>
+  <div class="testimonials-grid">
+    <div class="testi-card fly-left" style="transition-delay:.1s">
+      <div class="testi-quote">💬</div>
+      <p class="testi-text">"Alex transformed our hiring overnight. Within 6 months we had a world-class TA function and a team we're genuinely proud of."</p>
+      <div class="testi-author">Jamie L.</div>
+      <div class="testi-role">Chief People Officer, NovaTech</div>
+    </div>
+    <div class="testi-card fly-up" style="transition-delay:.2s">
+      <div class="testi-quote">💬</div>
+      <p class="testi-text">"The most switched-on TA lead I've worked with. Alex brings energy, data, and genuine care to every single hire."</p>
+      <div class="testi-author">Priya K.</div>
+      <div class="testi-role">VP Engineering, Meridian Group</div>
+    </div>
+    <div class="testi-card fly-right" style="transition-delay:.3s">
+      <div class="testi-quote">💬</div>
+      <p class="testi-text">"Alex doesn't just fill roles — they build pipelines, champion culture, and make the whole process feel human."</p>
+      <div class="testi-author">Tom R.</div>
+      <div class="testi-role">CEO, Brightpath Consulting</div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- HOBBIES -->
+<div class="hobbies-wrap" id="hobbies">
+<section style="max-width:960px;margin:0 auto;padding:5rem 0;">
+  <p class="section-label fly-left" style="color:var(--teal)">Beyond the job</p>
+  <hr class="rainbow-hr"/>
+  <h2 class="fly-right" style="color:#fff;transition-delay:.1s">What makes me <span style="color:var(--yellow)">tick</span></h2>
+  <div class="hobbies-grid">
+    <div class="hobby-card fly-up" style="transition-delay:.1s"><span class="hobby-emoji">🏃</span>Running</div>
+    <div class="hobby-card fly-up" style="transition-delay:.15s"><span class="hobby-emoji">📚</span>Reading</div>
+    <div class="hobby-card fly-up" style="transition-delay:.2s"><span class="hobby-emoji">🎸</span>Guitar</div>
+    <div class="hobby-card fly-up" style="transition-delay:.25s"><span class="hobby-emoji">🍳</span>Cooking</div>
+    <div class="hobby-card fly-up" style="transition-delay:.3s"><span class="hobby-emoji">✈️</span>Travelling</div>
+    <div class="hobby-card fly-up" style="transition-delay:.35s"><span class="hobby-emoji">🧩</span>Puzzles</div>
+    <div class="hobby-card fly-up" style="transition-delay:.4s"><span class="hobby-emoji">🎬</span>Film</div>
+    <div class="hobby-card fly-up" style="transition-delay:.45s"><span class="hobby-emoji">🌿</span>Hiking</div>
+  </div>
+</section>
+</div>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+  <div class="contact-wrap fly-up">
+    <p class="section-label" style="color:rgba(255,255,255,.8)">Get in touch</p>
+    <h2>Let's build something <br>great together 🚀</h2>
+    <p class="contact-sub">Whether you're looking for a Talent leader or just want to talk shop — my inbox is open.</p>
+    <div class="contact-links">
+      <a class="contact-btn" href="mailto:alex@example.com">✉️ Email Me</a>
+      <a class="contact-btn outline" href="#">💼 LinkedIn</a>
+      <a class="contact-btn outline" href="#">📄 Download CV</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Built with ❤️ · Alex Morgan · 2025 · Placeholder data — personalise me!
+</footer>
+
+<script>
+// ─── TYPEWRITER ───────────────────────────────────────
+const phrases = [
+  'Head of Talent Acquisition 🎯',
+  'Hiring Strategy Architect 🏗️',
+  'Talent Whisperer ✨',
+  'People-First Leader 💛',
+  'Your Next Great Hire 🚀'
+];
+let pi = 0, ci = 0, deleting = false;
+const typed = document.getElementById('typed-text');
+function type() {
+  const phrase = phrases[pi];
+  if (!deleting) {
+    typed.textContent = phrase.slice(0, ++ci);
+    if (ci === phrase.length) { deleting = true; setTimeout(type, 1800); return; }
+  } else {
+    typed.textContent = phrase.slice(0, --ci);
+    if (ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; }
+  }
+  setTimeout(type, deleting ? 45 : 75);
+}
+type();
+
+// ─── SCROLL FLY-IN ────────────────────────────────────
+const flyObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.fly-left,.fly-right,.fly-up,.fly-down,.fly-spin').forEach(el => flyObs.observe(el));
+
+// ─── SKILL BARS ───────────────────────────────────────
+const skillObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.skill-fill').forEach(b => b.style.width = b.dataset.width + '%');
+      skillObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('#skills').forEach(el => skillObs.observe(el));
+
+// ─── PROGRESS RINGS ───────────────────────────────────
+const ringObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('circle.ring-fill').forEach(c => {
+        const pct = parseInt(c.dataset.pct);
+        const circumference = 2 * Math.PI * 45;
+        const offset = circumference - (pct / 100) * circumference;
+        c.style.strokeDasharray = circumference;
+        setTimeout(() => c.style.strokeDashoffset = offset, 100);
+      });
+      ringObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('#rings').forEach(el => ringObs.observe(el));
+
+// ─── COUNTER ANIMATION ────────────────────────────────
+function animateCount(el, target) {
+  let start, dur = 2000;
+  const step = ts => {
+    if (!start) start = ts;
+    const p = Math.min((ts - start) / dur, 1);
+    const e = 1 - Math.pow(1 - p, 4);
+    el.textContent = Math.floor(e * target).toLocaleString();
+    if (p < 1) requestAnimationFrame(step);
+    else el.textContent = target.toLocaleString();
+  };
+  requestAnimationFrame(step);
+}
+const countObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.stat-num').forEach(el => animateCount(el, +el.dataset.target));
+      countObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+countObs.observe(document.getElementById('stats'));
+
+// ─── CURSOR COLOUR TRAIL ──────────────────────────────
+const colours = ['#FF6B6B','#FFD93D','#4ECDC4','#C77DFF','#FF9A3C','#6BCB77','#FF6FD8'];
+let dots = [], mouseX = 0, mouseY = 0;
+for (let i = 0; i < 12; i++) {
+  const d = document.createElement('div');
+  d.className = 'cursor-dot';
+  d.style.background = colours[i % colours.length];
+  d.style.width = d.style.height = (14 - i) + 'px';
+  document.body.appendChild(d);
+  dots.push({ el: d, x: 0, y: 0 });
+}
+document.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
+function animateDots() {
+  let px = mouseX, py = mouseY;
+  dots.forEach((d, i) => {
+    const delay = 0.35;
+    d.x += (px - d.x) * (1 - delay * (i * 0.06));
+    d.y += (py - d.y) * (1 - delay * (i * 0.06));
+    d.el.style.left = d.x - 6 + 'px';
+    d.el.style.top = d.y - 6 + 'px';
+    px = d.x; py = d.y;
+  });
+  requestAnimationFrame(animateDots);
+}
+animateDots();
+
+// ─── CONFETTI ─────────────────────────────────────────
+const canvas = document.getElementById('confetti-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [], confettiActive = false;
+
+function launchConfetti() {
+  if (confettiActive) return;
+  confettiActive = true;
+  canvas.style.display = 'block';
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const colors = ['#FF6B6B','#FFD93D','#4ECDC4','#C77DFF','#FF9A3C','#6BCB77','#FF6FD8','#fff'];
+  for (let i = 0; i < 200; i++) {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: -10,
+      r: Math.random() * 8 + 4,
+      d: Math.random() * 200,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      tilt: Math.random() * 10 - 10,
+      tiltAngleInc: Math.random() * .07 + .05,
+      tiltAngle: 0,
+      vx: Math.random() * 4 - 2,
+      vy: Math.random() * 3 + 2
+    });
+  }
+  let angle = 0, frame = 0;
+  function drawConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    angle += .01;
+    frame++;
+    particles.forEach((p, i) => {
+      p.tiltAngle += p.tiltAngleInc;
+      p.x += p.vx + Math.sin(angle + p.d) * .5;
+      p.y += p.vy;
+      p.tilt = Math.sin(p.tiltAngle) * 12;
+      ctx.beginPath();
+      ctx.lineWidth = p.r;
+      ctx.strokeStyle = p.color;
+      ctx.moveTo(p.x + p.tilt + p.r / 4, p.y);
+      ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r / 4);
+      ctx.stroke();
+    });
+    particles = particles.filter(p => p.y < canvas.height + 20);
+    if (particles.length > 0) requestAnimationFrame(drawConfetti);
+    else { canvas.style.display = 'none'; confettiActive = false; }
+  }
+  drawConfetti();
+}
+
+// Trigger confetti when footer is visible
+const footerObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) launchConfetti(); });
+}, { threshold: 0.5 });
+footerObs.observe(document.querySelector('footer'));
+
+// ─── PARALLAX ─────────────────────────────────────────
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  const hero = document.getElementById('hero');
+  if (hero) hero.style.backgroundPositionY = (y * 0.4) + 'px';
+  document.querySelectorAll('.hero-bg-circle').forEach((c, i) => {
+    c.style.transform = `translateY(${y * (0.1 + i * 0.08)}px)`;
+  });
+});
+</script>
+</body>
+</html>
